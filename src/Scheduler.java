@@ -1,5 +1,6 @@
 public class Scheduler {
-    public Scheduler() {
-        System.out.println("Welcome from Scheduler!");
+    private static Term[] terms;
+    public static void schedule(Course[] courses, Requirements[] requirements, String track, int year, char firstSem, int maxCredits) {
+        
     }
 }
