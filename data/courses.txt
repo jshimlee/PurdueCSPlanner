@@ -1,8 +1,30 @@
-CS180|Problem Solving And Object-Oriented Programming|4|CORE|
-MA161|Plane Analytic Geometry And Calculus I|5|MATH|
-MA162|Plane Analytic Geometry And Calculus II|5|MATH|MA161
-MA261|Multivariate Calculus|4|MATH|MA162
-MA265|Linear Algebra|3|MATH|MA162
-CS182|Foundations Of Computer Science|3|CORE|CS180,MA161
-CS240|Programming in C|3|CORE|CS180
-CS193|Tools|1|NONE|
+CS180 | Problem Solving And Object-Oriented Programming | 4 | CORE |
+CS182 | Foundations Of Computer Science | 3 | CORE | CS180,MA161
+CS240 | Programming in C | 3 | CORE | CS180
+CS250 | Computer Architecture | 4 | CORE | CS182,CS240
+CS251 | Data Structures And Algorithms | 3 | CORE | CS182,CS240
+CS252 | Systems Programming | 4 | CORE | CS250,CS251
+MA161 | Plane Analytic Geometry And Calculus I | 5 | MATH |
+MA162 | Plane Analytic Geometry And Calculus II | 5 | MATH | MA161
+MA261 | Multivariate Calculus | 4 | MATH | MA162
+MA265 | Linear Algebra | 3 | MATH | MA162
+STAT350 | Statistics | 3 | STAT | MA162
+TRK1 | (Track course) | 3 | TRACK | CS251
+TRK2 | (Track course) | 3 | TRACK | CS251
+TRK3 | (Track course) | 3 | TRACK | CS251
+TRK4 | (Track course) | 3 | TRACK | CS251
+TRK5 | (Track course) | 3 | TRACK | CS251
+TRK6 | (Track course) | 3 | TRACK | CS251
+WRIT1 | (Written communication) | 3 | WRITING |
+TECH1 | (Technical writing and presentation) | 3 | TECHWRITING |
+LAB1 | (Lab science) | 4 | LAB |
+LAB2 | (Lab science) | 4 | LAB |
+CUL1 | (Culture or language) | 3 | CULTURE |
+CUL2 | (Culture or language) | 3 | CULTURE |
+CUL3 | (Culture or language) | 3 | CULTURE |
+BEH1 | (Behavioral science) | 3 | BEHAV |
+GEN1 | (Gen ed) | 3 | GENED |
+GEN2 | (Gen ed) | 3 | GENED |
+GEN3 | (Gen ed) | 3 | GENED |
+GI1 | (Great issues) | 3 | GREATISSUES |
+STS1 | (Science, technology, and society) | 3 | STS |
