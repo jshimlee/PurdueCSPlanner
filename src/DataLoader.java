@@ -18,9 +18,6 @@ public class DataLoader {
     }
     public Course parseCourse(String line) {
         String[] fields = line.split("\\|", -1);
-        if (fields.length != 5) {
-            throw new IllegalArgumentException("courses.txt line " + lineNumber);
-        }
         for (int i = 0; i < fields.length; i++) {
             fields[i] = fields[i].trim();
         }

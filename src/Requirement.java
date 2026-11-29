@@ -2,7 +2,7 @@ public class Requirement {
     private String type;
     private String id;
     private int quantity;
-    private String track = track;
+    private String track;
     public Requirement(String type, String id, int quantity, String track) {
         this.type = type;
         this.id = id;
