@@ -1,1 +1,8 @@
-
+CS180|Problem Solving And Object-Oriented Programming|4|CORE|
+MA161|Plane Analytic Geometry And Calculus I|5|MATH|
+MA162|Plane Analytic Geometry And Calculus II|5|MATH|MA161
+MA261|Multivariate Calculus|4|MATH|MA162
+MA265|Linear Algebra|3|MATH|MA162
+CS182|Foundations Of Computer Science|3|CORE|CS180,MA161
+CS240|Programming in C|3|CORE|CS180
+CS193|Tools|1|NONE|
