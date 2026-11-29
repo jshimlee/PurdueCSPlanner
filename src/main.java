@@ -4,6 +4,6 @@ public class Main {
         DataLoader loader = new DataLoader("file1.txt", "file2.txt");
         UserPrompter prompter = new UserPrompter();
         Scheduler scheduler = new Scheduler();
-        OutputHandler outputhandler = new OutputHandler();
+        OutputHandler outputHandler = new OutputHandler();
     }
 }
