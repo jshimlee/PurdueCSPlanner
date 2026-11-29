@@ -10,9 +10,16 @@ public class DataLoader {
         this.coursesFileName = coursesFileName;
         this.requirementsFileName = requirementsFileName;
         System.out.println("Welcome from DataLoader!");
+        List<String> courseLines;
+        try {
+          courseLines = parseFile(coursesFileName);
+        } catch (Exception e) {
+          e.printStackTrace();
+        }
     }
     public List<String> parseFile(String filename) throws IOException {
         Path filePath = Path.of(filename);
+        System.out.println("Looking for: " + filePath.toAbsolutePath());
         List<String> lines = Files.readAllLines(filePath);
         return lines;
     }
