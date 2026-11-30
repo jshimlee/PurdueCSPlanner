@@ -32,7 +32,3 @@ Future Plans:
   - Include functionality outside CS degree
   - Add support for AP credits and completed courses
   - Full stack public website
-<<<<<<< HEAD
-
-=======
->>>>>>> e58ca1e (Added comments and handled illegal user input)
