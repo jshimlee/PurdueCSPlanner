@@ -13,10 +13,22 @@ public class Main {
             int year = scanner.nextInt();
             System.out.println("Which term are you starting in? (F/S)");
             char firstSem = scanner.next().charAt(0);
-            Scheduler.schedule(courses, year, firstSem, 15);
+            int maxCredits = 0;
+            while (true) {
+                System.out.println("What is the maximum number of credits you want to take each term?");
+                maxCredits = scanner.nextInt();
+                if (maxCredits < 5) {
+                  System.out.println("More credits per term required!");
+                }
+                else {
+                  break;
+                }
+            }
+            Scheduler.schedule(courses, year, firstSem, maxCredits);
             List<Term> terms = Scheduler.getTerms();
+            System.out.println("Sample Schedule: ");
             for (int i = 0; i < terms.size(); i++) {
-              System.out.print(terms.get(i));
+              System.out.println(terms.get(i));
             }
         } catch (Exception e) {
           e.printStackTrace();

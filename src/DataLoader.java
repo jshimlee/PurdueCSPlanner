@@ -8,7 +8,6 @@ public class DataLoader {
     private static Course[] courses;
     public static void loadData(String coursesFileName) throws IOException {
         DataLoader.coursesFileName = coursesFileName;
-        System.out.println("Welcome from DataLoader!");
         List<String> courseLines = parseFile(coursesFileName);
         courses = new Course[courseLines.size()];
         for (int i = 0; i < courseLines.size(); i++) {
