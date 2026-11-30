@@ -51,16 +51,17 @@ public class Scheduler {
     public static Term newTerm(int year, Season season) throws IllegalArgumentException {
         List<Course> termCourses = new ArrayList<Course>();
         boolean foundCourse = false;
-        int creditsLeft = maxCredits;
+        int totalCredits = 0;
         for (int height = Scheduler.maxHeight; height > 0; height--) {
             for (int i = 0; i < courses.length; i++) {
-                if (height == courses[i].getHeight() && !courses[i].getCompleted() && (courses[i].getCredits() <= creditsLeft)) {
+                if (height == courses[i].getHeight() && !courses[i].getCompleted() && (courses[i].getCredits() + totalCredits <= maxCredits)) {
                     boolean hasPrerequisites = true;
-                    for (int j = 0; j < courses[j].getPrerequisites().length; j++) {
+                    for (int j = 0; j < courses[i].getPrerequisites().length; j++) {
                         for (int k = 0; k < courses.length; k++) {
-                            if (!courses[i].getPrerequisites()[j].equals(courses[k].getId())) {
-                                if (!courses[i].getCompleted()) {
+                            if (courses[i].getPrerequisites()[j].equals(courses[k].getId())) {
+                                if (!courses[k].getCompleted()) {
                                     hasPrerequisites = false;
+                                    break;
                                 }
                             }
                         }
@@ -68,17 +69,19 @@ public class Scheduler {
                     if (hasPrerequisites) {
                         foundCourse = true;
                         termCourses.add(courses[i]);
-                        creditsLeft -= courses[i].getCredits();
-                        courses[i].complete();
+                        totalCredits += courses[i].getCredits();
                         coursesFinished++;
                     }
                 }
             }
         }
+        for (int i = 0; i < termCourses.size(); i++) {
+            termCourses.get(i).complete();
+        }
         if (!foundCourse) {
           throw new IllegalArgumentException();
         }
-        return new Term(termCourses, year, season);
+        return new Term(termCourses, totalCredits, year, season);
     }
     public static List<Term> getTerms() {
         return terms;
