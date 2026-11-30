@@ -8,9 +8,9 @@ public class DataLoader {
     private static Course[] courses;
     public static void loadData(String coursesFileName) throws IOException {
         DataLoader.coursesFileName = coursesFileName;
-        List<String> courseLines = parseFile(coursesFileName);
+        List<String> courseLines = parseFile(coursesFileName); //Parses the file into lines
         courses = new Course[courseLines.size()];
-        for (int i = 0; i < courseLines.size(); i++) {
+        for (int i = 0; i < courseLines.size(); i++) { //Parses each line of the file into courses
           courses[i] = parseCourse(courseLines.get(i));
         }
     }
@@ -19,8 +19,9 @@ public class DataLoader {
         List<String> lines = Files.readAllLines(filePath);
         return lines;
     }
+    //Courses are in the format "id | name | credits | degree requirement | prerequisite1,prerequisite2"
     public static Course parseCourse(String line) {
-        String[] fields = line.split("\\|", -1);
+        String[] fields = line.split("\\|", -1); //Splits each line with the | symbol into a String array
         for (int i = 0; i < fields.length; i++) {
             fields[i] = fields[i].trim();
         }
@@ -37,7 +38,7 @@ public class DataLoader {
         if (fields[4].isEmpty()) {
             prerequisites = new String[0];
         } else {
-            prerequisites = fields[4].split(",");
+            prerequisites = fields[4].split(","); //Splits the prerequisite string into an array using commas
         }
         Course newCourse = new Course(id, name, credits, degreeRequirements, prerequisites);
         return newCourse;

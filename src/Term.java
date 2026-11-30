@@ -1,3 +1,8 @@
+/*
+ * Terms are created by the Scheduler class to be printed to the console.
+ *
+ */
+
 import java.util.List;
 import java.util.ArrayList;
 
@@ -11,7 +16,6 @@ public class Term {
         this.season = season;
         this.year = year;
         this.credits = credits;
-        credits = 0;
     }
     public String toString() {
         String output = "";
@@ -24,7 +28,7 @@ public class Term {
         output += year;
         output += (" (" + credits + " credits):\n");
         for (int i = 0; i < courses.size(); i++) {
-            output += courses.get(i).toString();
+            output += courses.get(i).toString(); //gets course details using its toString() method
             output += "\n";
         }
         return output;
