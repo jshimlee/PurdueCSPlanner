@@ -12,20 +12,20 @@ MA265 | Linear Algebra | 3 | MATH | MA162
 STAT350 | Statistics | 3 | STAT | MA162
 ### | (Written communication Elective) | 3 | WRITING |
 ### | (Technical writing and presentation) | 3 | TECHWRITING |
-### | (Lab science) | 4 | LAB |
-### | (Lab science) | 4 | LAB |
-### | (Culture or language elective) | 3 | CULTURE |
-### | (Culture or language elective) | 3 | CULTURE |
-### | (Culture or language elective) | 3 | CULTURE |
+### | (Lab science #1) | 4 | LAB |
+### | (Lab science #2) | 4 | LAB |
+### | (Culture or language elective #1) | 3 | CULTURE |
+### | (Culture or language elective #2) | 3 | CULTURE |
+### | (Culture or language elective #3) | 3 | CULTURE |
 ### | (Behavioral science elective) | 3 | BEHAV |
-### | (Gen ed elective) | 3 | GENED |
-### | (Gen ed elective) | 3 | GENED |
-### | (Gen ed elective) | 3 | GENED |
-### | (Great issues) | 3 | GREATISSUES |
-### | (Science, technology, and society) | 3 | STS |
-CS### | (CS Track course) | 3 | TRACK | CS251
-CS### | (CS Track course) | 3 | TRACK | CS251
-CS### | (CS Track course) | 3 | TRACK | CS251
-CS### | (CS Track course) | 3 | TRACK | CS251
-CS### | (CS Track course) | 3 | TRACK | CS251
-CS### | (CS Track course) | 3 | TRACK | CS251
+### | (General Education elective #1) | 3 | GENED |
+### | (General Education elective #2) | 3 | GENED |
+### | (General Education elective #3) | 3 | GENED |
+### | (Great issues elective) | 3 | GREATISSUES |
+### | (Science, technology, and society elective) | 3 | STS |
+CS### | (CS Track course #1) | 3 | TRACK | CS251
+CS### | (CS Track course #2) | 3 | TRACK | CS251
+CS### | (CS Track course #3) | 3 | TRACK | CS251
+CS### | (CS Track course #4) | 3 | TRACK | CS251
+CS### | (CS Track course #5) | 3 | TRACK | CS251
+CS### | (CS Track course #6) | 3 | TRACK | CS251

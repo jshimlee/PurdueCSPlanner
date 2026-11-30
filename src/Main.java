@@ -20,7 +20,7 @@ public class Main {
             int year = scanner.nextInt();
             char firstSem;
             while (true) {
-                System.out.println("Which term are you starting in? (F/S)");
+                System.out.print("Which term are you starting in? (F/S): ");
                 firstSem = scanner.next().charAt(0);
                 if (firstSem == 'F' || firstSem == 'S') {
                     break;
@@ -38,8 +38,43 @@ public class Main {
                   break;
                 }
             }
-            Scheduler.schedule(courses, year, firstSem, maxCredits);
+            char option;
+            System.out.print("Add completed courses? (Y/N): ");
+            option = scanner.next().charAt(0);
+            int coursesCompleted = 0;
+            if (option == 'Y') {
+                //iterates through the courses list
+                for (int i = 0; i < courses.length; i++) {
+                    boolean hasPrerequisites = true;
+                    //If the prerequisite is already answered no, then don't ask for this course
+                    for (int j = 0; j < courses[i].getPrerequisites().length; j++) {
+                        for (int k = 0; k < courses.length; k++) {
+                            if (courses[i].getPrerequisites()[j].equals(courses[k].getId())) {
+                                if (!courses[k].getCompleted() && !courses[k].getAsked()) {
+                                    hasPrerequisites = false;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    if (!hasPrerequisites) {
+                        continue;
+                    }
+                    courses[i].setAsked(true);
+                    System.out.print("Have you completed " + courses[i].getName() + "? (Y/N/Q): ");
+                    option = scanner.next().charAt(0);
+                    if (option == 'Y') {
+                        coursesCompleted++;
+                        courses[i].complete();
+                    }
+                    else if (option == 'Q') {
+                        break;
+                    }
+                }
+            }
+            Scheduler.schedule(courses, year, firstSem, maxCredits, coursesCompleted);
             List<Term> terms = Scheduler.getTerms(); //fetches the calculated terms from Scheduler
+            System.out.println("\n-------------------------------------\n");
             System.out.println("Sample Schedule: ");
             for (int i = 0; i < terms.size(); i++) {
               System.out.println(terms.get(i));

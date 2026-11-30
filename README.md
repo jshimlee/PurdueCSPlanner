@@ -30,5 +30,5 @@ MVP contains external libraries; the standard library only
 
 Future Plans:
   - Include functionality outside CS degree
-  - Add support for AP credits and completed courses
+  - Add support for AP credits and completed courses (done)
   - Full stack public website

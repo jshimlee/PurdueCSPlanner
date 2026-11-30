@@ -13,10 +13,10 @@ public class Scheduler {
     private static int maxHeight;
     private static int coursesFinished;
     private static int maxCredits; //Maxmimum credits per term
-    public static void schedule(Course[] courses, int curYear, char seasonChar, int maxCredits) throws IllegalArgumentException {
+    public static void schedule(Course[] courses, int curYear, char seasonChar, int maxCredits, int completed) throws IllegalArgumentException {
         Scheduler.courses = courses;
         Scheduler.maxHeight = 1;
-        Scheduler.coursesFinished = 0;
+        Scheduler.coursesFinished = completed;
         Scheduler.maxCredits = maxCredits;
         Season curSeason;
         Scheduler.terms = new ArrayList<Term>();

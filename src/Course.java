@@ -11,6 +11,7 @@ public class Course {
     private String[] degreeRequirements;
     private int height;
     private boolean completed; //This field tracks whether the course has been put into a term yet
+    private boolean asked = false;
     public Course (String id, String name, int credits, String[] degreeRequirements, String[] prerequisites) {
         this.id = id;
         this.name = name;
@@ -47,5 +48,11 @@ public class Course {
     public String toString() { //toString() method use for console output
       String output = "" + id + " | " + name + " | " + credits + " credits";
       return output;
+    }
+    public void setAsked(boolean asked) {
+      this.asked = asked;
+    }
+    public boolean getAsked() {
+      return asked;
     }
 }
