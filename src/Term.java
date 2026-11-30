@@ -1,10 +1,29 @@
+import java.util.List;
+import java.util.ArrayList;
+
 public class Term {
-    Semester curSemester;
-    int year;
-    Course[] courses;
-    public Term (Course[] courses, int year, Semester curSemester) {
-        this.curSemester = curSemester;
+    private Season season;
+    private int year;
+    private List<Course> courses;
+    public Term (List<Course> courses, int year, Season season) {
         this.courses = courses;
+        this.season = season;
         this.year = year;
+    }
+    public String toString() {
+        String output = "";
+        if (season == Season.FALL) {
+            output += "Fall ";
+        }
+        else {
+            output += "Spring ";
+        }
+        output += year;
+        output += ":\n";
+        for (int i = 0; i < courses.size(); i++) {
+            output += courses.get(i).toString();
+            output += "\n";
+        }
+        return output;
     }
 }

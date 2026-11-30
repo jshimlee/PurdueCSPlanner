@@ -36,4 +36,11 @@ public class Course {
     public boolean getCompleted() {
       return completed;
     }
+    public void complete() {
+      completed = true;
+    }
+    public String toString() {
+      String output = "" + id + " | " + name + " | " + credits + " credits";
+      return output;
+    }
 }

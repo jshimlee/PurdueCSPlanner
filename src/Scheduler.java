@@ -1,10 +1,40 @@
+import java.util.List;
+import java.util.ArrayList;
+
 public class Scheduler {
     private static Course[] courses;
-    private static Term[] terms;
-    public static void schedule(Course[] courses, int year, char firstSem, int maxCredits) {
+    private static List<Term> terms;
+    private static int maxHeight;
+    private static int coursesFinished;
+    private static int maxCredits;
+    public static void schedule(Course[] courses, int curYear, char seasonChar, int maxCredits) throws IllegalArgumentException {
         Scheduler.courses = courses;
+        Scheduler.maxHeight = 1;
+        Scheduler.coursesFinished = 0;
+        Scheduler.maxCredits = maxCredits;
+        Season curSeason;
+        Scheduler.terms = new ArrayList<Term>();
+        if (seasonChar == 'F') {
+            curSeason = Season.FALL;
+        }
+        else if (seasonChar == 'S') {
+            curSeason = Season.SPRING;
+        }
+        else {
+            throw new IllegalArgumentException();
+        }
         for (int i = 0; i < courses.length; i++) {
             updateHeight(courses[i]);
+        }
+        while (coursesFinished < courses.length) {
+            terms.add(newTerm(curYear, curSeason));
+            if (curSeason == Season.SPRING) {
+                curSeason = Season.FALL;
+            }
+            else {
+              curSeason = Season.SPRING;
+              curYear++;
+            }
         }
     }
     public static void updateHeight(Course curCourse) {
@@ -12,10 +42,45 @@ public class Scheduler {
             for (int j = 0; j < courses.length; j++) {
                 if (curCourse.getPrerequisites()[i].equals(courses[j].getId())) {
                     courses[j].setHeight(Math.max(courses[j].getHeight(), curCourse.getHeight() + 1));
-                    System.out.println("" + courses[j].getId() + " has height of " + courses[j].getHeight());
+                    maxHeight = Math.max(maxHeight, courses[j].getHeight());
                     updateHeight(courses[j]);
                 }
             }
         }
+    }
+    public static Term newTerm(int year, Season season) throws IllegalArgumentException {
+        List<Course> termCourses = new ArrayList<Course>();
+        boolean foundCourse = false;
+        int creditsLeft = maxCredits;
+        for (int height = Scheduler.maxHeight; height > 0; height--) {
+            for (int i = 0; i < courses.length; i++) {
+                if (height == courses[i].getHeight() && !courses[i].getCompleted() && (courses[i].getCredits() <= creditsLeft)) {
+                    boolean hasPrerequisites = true;
+                    for (int j = 0; j < courses[j].getPrerequisites().length; j++) {
+                        for (int k = 0; k < courses.length; k++) {
+                            if (!courses[i].getPrerequisites()[j].equals(courses[k].getId())) {
+                                if (!courses[i].getCompleted()) {
+                                    hasPrerequisites = false;
+                                }
+                            }
+                        }
+                    }
+                    if (hasPrerequisites) {
+                        foundCourse = true;
+                        termCourses.add(courses[i]);
+                        creditsLeft -= courses[i].getCredits();
+                        courses[i].complete();
+                        coursesFinished++;
+                    }
+                }
+            }
+        }
+        if (!foundCourse) {
+          throw new IllegalArgumentException();
+        }
+        return new Term(termCourses, year, season);
+    }
+    public static List<Term> getTerms() {
+        return terms;
     }
 }
