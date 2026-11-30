@@ -13,14 +13,14 @@ Fall 2026 (16 credits):
 CS180 | Problem Solving And Object-Oriented Programming | 4 credits
 CS193 | Tools | 1 credits
 MA161 | Plane Analytic Geometry And Calculus I | 5 credits
-### | (Written communication Elective) | 3 credits
-### | (Technical writing and presentation) | 3 credits
+\#\#\# | (Written communication Elective) | 3 credits
+\#\#\# | (Technical writing and presentation) | 3 credits
 
 Spring 2027 (15 credits):
 CS182 | Foundations Of Computer Science | 3 credits
 CS240 | Programming in C | 3 credits
 MA162 | Plane Analytic Geometry And Calculus II | 5 credits
-### | (Lab science) | 4 credits
+\#\#\# | (Lab science) | 4 credits
 
 ...
 
