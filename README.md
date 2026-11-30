@@ -1,5 +1,13 @@
 #PurdueCSPlanner
 
+[Video Link](https://www.wevideo.com/view/4227844065)
+
+To run the project, type
+
+make run
+
+Then answer the questions in terminal.
+
 Project Goal:
 
 This tool will help incoming and current Purdue students plan their CS degree. The user inputs their starting term and maximum credits per term, and the tool builds a sample roadmap by semester for a Purdue CS degree. It will respect course prerequisites and degree requirements.
